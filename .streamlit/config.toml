@@ -1,0 +1,6 @@
+# Local settings for app.py (read when Streamlit is started in this folder)
+[client]
+toolbarMode = "viewer"        # no "Deploy" button: the app shows confidential data and must stay on this computer
+
+[browser]
+gatherUsageStats = false

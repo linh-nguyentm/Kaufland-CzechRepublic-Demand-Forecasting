@@ -1,0 +1,25 @@
+{
+  "_about": "Copy to local_settings.json and fill in the values for your copy of the data. local_settings.json is not committed: it describes the confidential dataset.",
+  "article_names": {
+    "<ARTICLE_NAME as in the articles table>": "<english name>"
+  },
+  "article_units": {
+    "<ARTICLE_NAME as in the articles table>": "KG or ST"
+  },
+  "short_day_closing": {
+    "12-24": "<closing time in decimal hours>",
+    "12-31": "<closing time in decimal hours>"
+  },
+  "article_cluster_anchors": {
+    "<english article name, one per cluster>": "<cluster name>"
+  },
+  "store_cluster_anchors": {
+    "<STORE_ID, one per cluster>": "<cluster name>"
+  },
+  "week4_stores": [
+    "<STORE_ID>"
+  ],
+  "expected_counts": {
+    "rows": "<expected count, see build_dataset.summary()>"
+  }
+}

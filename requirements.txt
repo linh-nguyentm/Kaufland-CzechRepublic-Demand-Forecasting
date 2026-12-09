@@ -1,0 +1,15 @@
+# Tested with Python 3.11: pandas 3.1, numpy 2.4, scikit-learn 1.9, statsmodels 0.15, mlflow 3.18, streamlit 1.66, plotly 7.1
+pandas
+pyarrow
+numpy
+matplotlib
+seaborn
+scikit-learn
+python-dateutil
+ipykernel
+openpyxl
+statsmodels
+scipy
+streamlit
+plotly
+mlflow

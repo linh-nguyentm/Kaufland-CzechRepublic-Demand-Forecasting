@@ -1,0 +1,29 @@
+# Kaufland data is confidential: never commit raw data, derived tables, model outputs, charts or the MLflow store
+Data Week*/
+data/
+outputs/
+local_settings.json
+Data Documentation.xlsx
+mlflow.db
+mlruns/
+mlartifacts/
+*.parquet
+*.csv
+*.xlsx
+*.xls
+*.pkl
+*.pickle
+*.joblib
+*.feather
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pptx
+*.pdf
+
+# Python, Jupyter and editors
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
