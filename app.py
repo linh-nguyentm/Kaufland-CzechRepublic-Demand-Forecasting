@@ -2,11 +2,11 @@
 
 Start it in this folder with:  streamlit run app.py --server.address localhost
 
-View "Article and store types" reads the three tables the notebook saves in Week 2, Part 4 (outputs/week2/dashboard_*.parquet).
-View "Forecasts" reads the file the notebook saves in Week 3, Part 5.1 and B.6 (outputs/week3/week3_forecasts.parquet).
-View "Store forecasts" reads the files that week4.ipynb saves in 2.12, 3.7 and B.3 (outputs/week4/week4_forecasts.parquet,
+View "Article and store types" reads the three tables 01_weeks_1_to_3.ipynb saves in Week 2, Part 4 (outputs/week2/dashboard_*.parquet).
+View "Forecasts" reads the file 01_weeks_1_to_3.ipynb saves in Week 3, Part 5.1 and B.6 (outputs/week3/week3_forecasts.parquet).
+View "Store forecasts" reads the files that 02_week4_store_forecasts.ipynb saves in 2.12, 3.7 and B.3 (outputs/week4/week4_forecasts.parquet,
 week4_importance.parquet and, for the comparison, week4_per_article_forecasts.parquet).
-View "Live forecasts" loads the two global models that week5.ipynb saves in 1.1 (outputs/week5/models/
+View "Live forecasts" loads the two global models that 03_week5_deployment_monitoring.ipynb saves in 1.1 (outputs/week5/models/
 week4_global_models.joblib) and forecasts on demand with forecast_pipeline.py.
 Re-run the notebooks when the data changes. Confidential data: run the app on your own computer only. Never deploy it
 to Streamlit Community Cloud or another public server, and never push the data files to GitHub.
@@ -115,14 +115,14 @@ def bar_chart(values, color, title, unit_text=None, reference=None):
 def types_view():
     # Week 2 view: the article and store types (unchanged)
     if not (DATA / "dashboard_articles.parquet").exists():
-        st.error("The dashboard tables are missing. Run the notebook first: Week 2, Part 4 saves them in outputs/week2.")
+        st.error("The dashboard tables are missing. Run 01_weeks_1_to_3.ipynb first: Week 2, Part 4 saves them in outputs/week2.")
         st.stop()
     articles, stores, store_articles = load_tables()
 
     # ---- sidebar: every choice in one place
     st.sidebar.header("Choose")
     level = st.sidebar.radio("Level", ["Articles", "Stores"], key="level",
-                             help="Articles: 25 fruit and vegetable articles. Stores: 48 stores with a full training year.")
+                             help="Articles: the fruit and vegetable articles. Stores: the stores with a full training year.")
     method_label = st.sidebar.radio("Method", list(METHODS), key="method",
                                     help="K-Means is the main clustering; hierarchical (Ward) is the check (notebook Part 3).")
     method = METHODS[method_label]
@@ -261,7 +261,7 @@ def forecast_chart(data, model, horizons, unit, tuned):
 def forecast_view():
     # Week 3 view: actual sales vs the T+2 and T+7 forecasts of one article over the test year
     if not FORECASTS.exists():
-        st.error("The forecast file is missing. Run the notebook first: Week 3, Part 5.1 saves "
+        st.error("The forecast file is missing. Run 01_weeks_1_to_3.ipynb first: Week 3, Part 5.1 saves "
                  "outputs/week3/week3_forecasts.parquet.")
         st.stop()
     forecasts = load_forecasts(FORECASTS.stat().st_mtime)
@@ -446,7 +446,7 @@ def store_forecast_view():
     # Week 4 view: one article in one store, actual sales against the T+3 forecast over the test window
     missing = [p.name for p in STORE_FILES.values() if not p.exists()]
     if missing:
-        st.error(f"Missing: {', '.join(missing)}. Run week4.ipynb first (it saves them in 2.9 and 3.7).")
+        st.error(f"Missing: {', '.join(missing)}. Run 02_week4_store_forecasts.ipynb first (it saves them in 2.9 and 3.7).")
         st.stop()
     forecasts, importance, types = load_store_files(max(p.stat().st_mtime for p in STORE_FILES.values()))
 
@@ -557,7 +557,7 @@ def store_forecast_view():
 
 REPO = Path(__file__).resolve().parent
 WEEK5 = REPO / "outputs" / "week5"
-MODEL_FILE = WEEK5 / "models" / "week4_global_models.joblib"      # saved by week5.ipynb, 1.1
+MODEL_FILE = WEEK5 / "models" / "week4_global_models.joblib"      # saved by 03_week5_deployment_monitoring.ipynb, 1.1
 LIVE_LINES = {"actual": "#2A78D6", "forecast": "#E8590C", "baseline": "#8A8F98", "next": "#C2255C"}
 
 
@@ -617,7 +617,7 @@ def live_chart(past, upcoming, today, unit, show_baseline, show_promos):
 
 
 DRIFT_FILES = {"scores": WEEK5 / "week5_drift.parquet",
-               "thresholds": WEEK5 / "week5_drift_thresholds.parquet"}   # week5.ipynb, 2.6
+               "thresholds": WEEK5 / "week5_drift_thresholds.parquet"}   # 03_week5_deployment_monitoring.ipynb, 2.6
 DRIFT_INPUTS = {   # input: (name for planners, check), as in drift.py
     "discount": ("Discount depth", "share of days outside the range of the last year"),
     "price_rel": ("Price vs its usual level", "share of days outside the range of the last year"),
@@ -718,7 +718,7 @@ def drift_section(article, store, today, past, rows):
     # Drift check (Part 2) for the latest 28-day window ending on or before today: a banner in plain words, then
     # which input moved and since when, how close each input is to its alarm, and whether other stores moved too
     if not all(p.exists() for p in DRIFT_FILES.values()):
-        st.info("Drift check not available: run week5.ipynb, Part 2 (it saves week5_drift.parquet).")
+        st.info("Drift check not available: run 03_week5_deployment_monitoring.ipynb, Part 2 (it saves week5_drift.parquet).")
         return
     scores, thresholds = load_drift(max(p.stat().st_mtime for p in DRIFT_FILES.values()))
     mine = scores[(scores.article == article) & (scores.store == store) & (scores.window_end <= today)]
@@ -805,7 +805,7 @@ def drift_section(article, store, today, past, rows):
 def live_forecast_view():
     # Week 5 view: load the saved Week 4 models and forecast one article in one store now, for the chosen days
     if not MODEL_FILE.exists():
-        st.error("The saved models are missing. Run week5.ipynb first: Part 1.1 saves "
+        st.error("The saved models are missing. Run 03_week5_deployment_monitoring.ipynb first: Part 1.1 saves "
                  "outputs/week5/models/week4_global_models.joblib.")
         st.stop()
     modified = MODEL_FILE.stat().st_mtime

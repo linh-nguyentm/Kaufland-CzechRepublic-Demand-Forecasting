@@ -1,4 +1,4 @@
-"""Data drift detection for the store forecasts (Week 5, Part 2), shared by week5.ipynb and the dashboard.
+"""Data drift detection for the store forecasts (Week 5, Part 2), shared by 03_week5_deployment_monitoring.ipynb and the dashboard.
 
 Two datasets are compared input by input: a reference (what the model knows: the 365 days before the current window)
 and the current data (the last 28 days). Each watched input gets the check that suits it:
@@ -13,7 +13,7 @@ and the current data (the last 28 days). Each watched input gets the check that 
 3. Level change, for the sales level: |ln(level now / level in the same 28 days one year earlier)|; a store that sells
    much more or less than a year ago, beyond the usual year-to-year change.
 
-Thresholds per article, store and input are set on two normal years (week5.ipynb, 2.4): "watch" above the 95th and
+Thresholds per article, store and input are set on two normal years (03_week5_deployment_monitoring.ipynb, 2.4): "watch" above the 95th and
 "alert" above the 99th percentile of the scores seen then, and never below a floor by the common reading of the score
 (FLOORS), so that a warning needs a shift that is both unusual for the series and large in itself. A series without
 scores in the normal years (a store opened later) borrows the median threshold of its article type.

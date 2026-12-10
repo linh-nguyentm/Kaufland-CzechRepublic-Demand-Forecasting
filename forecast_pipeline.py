@@ -1,6 +1,6 @@
-"""The Week 4 forecasting pipeline as one module, shared by week5.ipynb and the dashboard (app.py).
+"""The Week 4 forecasting pipeline as one module, shared by 03_week5_deployment_monitoring.ipynb and the dashboard (app.py).
 
-It reproduces the main model of Week 4 (week4.ipynb, 1.4, 1.6, 2.7 and 2.8b):
+It reproduces the main model of Week 4 (02_week4_store_forecasts.ipynb, 1.4, 1.6, 2.7 and 2.8b):
 - one row per store, article and calendar day; the target is the sales of a day on which the article could be bought;
 - the 32 selected features, read only from what is known 3 days before the forecast day (T+3);
 - seven identity inputs, so that one model can tell articles and stores apart;

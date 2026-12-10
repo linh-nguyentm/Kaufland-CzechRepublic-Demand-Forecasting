@@ -12,9 +12,9 @@ demand forecasting at chain and store level, deployment and monitoring.
 
 | File | Content |
 | --- | --- |
-| `kaufland_weeks_1_to_3.ipynb` | the whole work in one notebook: one section per week, one subsection per task part |
-| `week4.ipynb` | Week 4: store-level forecasts 3 days ahead with promotions, prices and the calendar; SHAP; global models |
-| `week5.ipynb` | Week 5: deployment and monitoring: saved models, drift detection, backtesting of retraining strategies, crisis simulation |
+| `01_weeks_1_to_3.ipynb` | Weeks 1 to 3 in one notebook: one section per week, one subsection per task part |
+| `02_week4_store_forecasts.ipynb` | Week 4: store-level forecasts 3 days ahead with promotions, prices and the calendar; SHAP; global models |
+| `03_week5_deployment_monitoring.ipynb` | Week 5: deployment and monitoring: saved models, drift detection, backtesting of retraining strategies, crisis simulation |
 | `app.py` | Streamlit dashboard: article and store types (Week 2), forecasts (Week 3), store forecasts (Week 4), live forecasts with drift alerts (Week 5) |
 | `forecast_pipeline.py` | the Week 4 features and global model as one module, shared by Week 5 and the dashboard |
 | `drift.py` | drift checks (out-of-range share, PSI, level change) with per-series thresholds |
@@ -41,7 +41,7 @@ The evaluation metrics are WMAPE (total absolute error / total sales) and BIAS (
 2. The notebooks read the seven tables as `.parquet` files from a folder named `Data Week 1-4` (and, for the Week 5
    bonus, `Data Week 5`), next to the notebooks or in a parent folder.
 3. Copy `local_settings.example.json` to `local_settings.json` and fill in the data-specific values.
-4. Run `kaufland_weeks_1_to_3.ipynb`, then `week4.ipynb`, then `week5.ipynb`, each from top to bottom: each one reads
+4. Run `01_weeks_1_to_3.ipynb`, then `02_week4_store_forecasts.ipynb`, then `03_week5_deployment_monitoring.ipynb`, each from top to bottom: each one reads
    what the one before saved. Week 5 saves its backtests and reuses them on the next run (`RERUN_BACKTEST`,
    `RERUN_CRISIS`). Everything the notebooks write goes to `outputs/`.
 5. The dashboard then starts with `streamlit run app.py --server.address localhost`; it runs locally only.
