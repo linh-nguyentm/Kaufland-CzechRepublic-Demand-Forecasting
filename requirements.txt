@@ -10,6 +10,10 @@ ipykernel
 openpyxl
 statsmodels
 scipy
+joblib
+threadpoolctl
+shap
+skops
 streamlit
 plotly
 mlflow

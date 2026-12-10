@@ -21,5 +21,15 @@
   ],
   "expected_counts": {
     "rows": "<expected count, see build_dataset.summary()>"
-  }
+  },
+  "week4_task_stores": [
+    "<store ID>",
+    "<store ID>",
+    "<store ID>",
+    "<store ID>",
+    "<store ID>"
+  ],
+  "new_store": "<ID of the store that opened just before the test year>",
+  "example_store": "<a store with full history, for the encoding and drift examples>",
+  "shap_store": "<a store with full history, explained with SHAP>"
 }
